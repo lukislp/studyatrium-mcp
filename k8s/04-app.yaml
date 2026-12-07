@@ -61,7 +61,7 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: studylife-mcp
-          image: ghcr.io/lukislp/studylife-mcp:1.18.4 # set by the deploy-bump job (CI) on every release
+          image: ghcr.io/lukislp/studylife-mcp:1.18.5 # set by the deploy-bump job (CI) on every release
           securityContext:
             allowPrivilegeEscalation: false
             capabilities: {drop: ["ALL"]}
