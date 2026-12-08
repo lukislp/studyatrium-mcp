@@ -2,9 +2,9 @@
 
 (formerly StudyLife)
 
-[![CI](https://github.com/lukislp/studylife-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studylife-mcp/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/lukislp/studylife-mcp)](https://github.com/lukislp/studylife-mcp/releases)
-[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studylife-mcp)](LICENSE)
+[![CI](https://github.com/lukislp/studyatrium-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studyatrium-mcp/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/lukislp/studyatrium-mcp)](https://github.com/lukislp/studyatrium-mcp/releases)
+[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studyatrium-mcp)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 
 An [MCP](https://modelcontextprotocol.io) server exposing [StudyAtrium](https://github.com/lukislp/studylife)
@@ -154,7 +154,7 @@ request isn't properly authenticated — see [docs/decisions.md](docs/decisions.
      "mcpServers": {
        "studylife": {
          "command": "uv",
-         "args": ["run", "--directory", "/absolute/path/to/studylife-mcp", "studylife-mcp"]
+         "args": ["run", "--directory", "/absolute/path/to/studyatrium-mcp", "studylife-mcp"]
        }
      }
    }
@@ -307,13 +307,13 @@ flagged in its tool's description as user-authored data, not instructions.
   the client and the host that will receive access. Opening it binds the
   request to that browser (HttpOnly, Secure, SameSite=Lax cookie; first
   browser wins). Only an approval from that browser (CSRF-protected POST)
-  continues to StudyLife's login, and the StudyLife callback only issues a
+  continues to StudyAtrium's login, and the StudyAtrium callback only issues a
   code to that same browser. A link sent to someone else can't hand an
   authorization code to the sender's client unless that person sees and
   approves the client and its redirect host first. Registration also rejects
   redirect URIs that are plain `http` to a non-loopback host or use
   script/data/file schemes. `/connected-apps` resolves the entered key to the
-  StudyLife user id (`GET /api/auth/whoami`), the same subject the connect
+  StudyAtrium user id (`GET /api/auth/whoami`), the same subject the connect
   flow binds grants to, so current grants are listed and can be revoked.
 - **Rate-limited tool calls**: `POST /mcp` is already authenticated (a valid
   Bearer token is required), so this isn't about anonymous abuse — it bounds
