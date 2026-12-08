@@ -115,6 +115,19 @@ falling back to the `.env` account) whenever HTTP mode is configured but a
 request isn't properly authenticated — see [docs/decisions.md](docs/decisions.md)
 "Multi-user" for the full reasoning.
 
+## Install
+
+```bash
+pipx install studyatrium-mcp   # or: pip install studyatrium-mcp
+```
+
+Formerly published as `studylife-mcp`; the old name keeps working and installs this package.
+It provides the `studylife-mcp` (stdio), `studylife-mcp-http` and `studylife-mcp-login`
+commands, with `studyatrium-mcp`, `studyatrium-mcp-http` and `studyatrium-mcp-login` as aliases.
+The setup below runs from a source checkout with `uv`; with the installed package, run the
+commands without the `uv run` prefix and point Claude Desktop's `command` at `studylife-mcp`.
+Settings are read from environment variables or a `.env` in the working directory.
+
 ## Setup: Claude Desktop (stdio, single StudyAtrium account)
 
 1. Copy `.env.example` to `.env` and set `STUDYLIFE_BASE_URL` to your StudyAtrium

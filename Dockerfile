@@ -34,7 +34,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 # ci.yml); the fallback below is only for an ad-hoc local `docker build` with no
 # --build-arg, and is never what ends up in a published image.
 # Deliberately the un-suffixed SETUPTOOLS_SCM_PRETEND_VERSION, not the dist-specific
-# `_FOR_STUDYLIFE_MCP` variant - hatch-vcs's own get_version() call never passes a
+# `_FOR_STUDYATRIUM_MCP` variant - hatch-vcs's own get_version() call never passes a
 # dist_name, so the dist-specific form is silently never matched (verified locally: it
 # builds with the wrong/fallback version with no error). Fine here since exactly one
 # package is ever built in this image.

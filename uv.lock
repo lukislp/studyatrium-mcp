@@ -1082,7 +1082,7 @@ wheels = [
 ]
 
 [[package]]
-name = "studylife-mcp"
+name = "studyatrium-mcp"
 source = { editable = "." }
 dependencies = [
     { name = "aiosqlite" },

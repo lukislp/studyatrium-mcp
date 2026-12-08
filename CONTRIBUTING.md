@@ -57,6 +57,13 @@ uv sync --frozen --group fuzz
 uv run python fuzz/fuzz_models_and_keys.py -max_total_time=30 -rss_limit_mb=1024
 ```
 
+## Releases
+
+Merging a `feat:` or `fix:` to `main` cuts a release, pushes the container image and publishes the
+built distributions to PyPI via trusted publishing. Users install with
+`pipx install studyatrium-mcp` or `pip install studyatrium-mcp` (formerly published as
+`studylife-mcp`; the old name keeps working and installs this package).
+
 ## Security issues
 
 Please do not open a public issue for a vulnerability - use the private reporting path described
