@@ -3,11 +3,11 @@
 # distribution. Published once by .github/workflows/publish-shim.yml, then the project is archived.
 [project]
 name = "studylife-mcp"
-version = "1.19.0"
+version = "1.19.1"
 description = "Renamed to studyatrium-mcp - this package only installs studyatrium-mcp."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["studyatrium-mcp==1.19.0"]
+dependencies = ["studyatrium-mcp==1.19.1"]
 classifiers = [
     "Development Status :: 7 - Inactive",
 ]
