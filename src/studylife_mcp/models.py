@@ -1,7 +1,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
 from pydantic.alias_generators import to_camel
 
 # The StudyLife server stores and serializes wall-clock times in its own local time zone
@@ -48,6 +48,15 @@ class Course(StudyLifeModel):
     topics: list[str]
     ects: int
     group: str | None = None
+    # Server 5.0.0: a course can be archived. It stays readable (history, stats) but the server
+    # refuses new sessions, notes and goals on it with a 400. Older servers never send it.
+    archived_at: datetime | None = None
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def archived(self) -> bool:
+        """True when the course is archived and must not be used for new items."""
+        return self.archived_at is not None
 
 
 class Note(StudyLifeModel):
