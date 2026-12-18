@@ -89,6 +89,27 @@ async def test_list_courses_happy_path(settings: Settings) -> None:
 
 
 @respx.mock
+async def test_list_courses_flags_archived_courses(settings: Settings) -> None:
+    payload = [
+        {**COURSE_PAYLOAD[0], "id": 100001, "archivedAt": "2026-12-01T10:00:00"},
+        {**COURSE_PAYLOAD[0], "id": 2, "archivedAt": None},
+        COURSE_PAYLOAD[0],  # older server: no archivedAt at all
+    ]
+    respx.get("https://studylife.example.test/api/courses").mock(
+        return_value=httpx.Response(200, json=payload)
+    )
+    client = StudyLifeClient(settings)
+
+    courses = await client.list_courses()
+
+    assert [c.archived for c in courses] == [True, False, False]
+    assert courses[0].archived_at is not None
+    # The flag is part of the serialized tool output, which is what the LLM sees.
+    assert courses[0].model_dump(by_alias=True)["archived"] is True
+    await client.aclose()
+
+
+@respx.mock
 async def test_list_courses_unauthorized_raises(settings: Settings) -> None:
     respx.get("https://studylife.example.test/api/courses").mock(return_value=httpx.Response(401))
     client = StudyLifeClient(settings)

@@ -265,7 +265,7 @@ and a real Tailscale-side incident hit along the way.
 
 | Tool | Effect |
 |---|---|
-| `list_courses` | Read-only. Lists all courses of the active study program (semester, code, color, icon, topics, ECTS). |
+| `list_courses` | Read-only. Lists all courses of the active study program (semester, code, color, icon, topics, ECTS). Archived courses are included but flagged `archived: true`; they cannot take new sessions, notes or goals. |
 | `list_notes` | Read-only. Lists all notes (title, content, course/session link, timestamps). |
 | `search_notes` | Read-only. Full-text searches notes by title and content. |
 | `list_sessions` | Read-only. Lists all study sessions/calendar entries (course, time range, topic, notes, completion status). |
